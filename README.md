@@ -39,3 +39,27 @@ dotnet run --project LocalVoiceAssistant
 ```
 
 Na UI, clique em **Load Models** e selecione os três arquivos. A pasta `voices/` é auto-detectada.
+
+## Consumo de VRAM
+
+Com os três modelos carregados em GPU simultaneamente, o pico observado foi **~13 GB de VRAM**:
+
+- **Llama-3.1-8B Q5_K_M** (32 layers full offload, contexto 8192) — ~7 GB
+- **Whisper Large-V3-Turbo** (CUDA) — ~2 GB
+- **Kokoro-82M** (ONNX CUDA) — ~1 GB
+- **KV cache + buffers de inferência + ONNX session overhead** — ~3 GB
+
+Em placas com menos VRAM dá pra ajustar:
+
+- `GpuLayerCount` em `AppSettings.cs` (reduzir layers do Llama na GPU — cada uma economiza ~200 MB)
+- `ContextSize` (8192 → 4096 corta metade do KV cache)
+- Trocar o Llama Q5_K_M (~5.7 GB) por **Q4_K_M (~4.9 GB)** ou **IQ3_M (~3.8 GB)**
+
+## Setup de desenvolvimento
+
+Esse projeto foi desenvolvido e testado nesta máquina:
+
+- **GPU:** NVIDIA RTX 5060 Ti 16 GB
+- **CPU:** AMD Ryzen 5 5600
+- **RAM:** 32 GB
+- **OS:** Windows 11
