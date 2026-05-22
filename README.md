@@ -40,6 +40,10 @@ dotnet run --project LocalVoiceAssistant
 
 Na UI, clique em **Load Models** e selecione os três arquivos. A pasta `voices/` é auto-detectada.
 
+## Personalizando o tutor
+
+O system prompt fica em [`prompt.txt`](./prompt.txt) na raiz do projeto. O `LlamaService` relê esse arquivo **a cada mensagem**, então você pode editar o prompt enquanto o app está rodando — a próxima resposta da IA já usa a nova versão. Se o arquivo for deletado, o serviço cai num prompt default embutido no código.
+
 ## Consumo de VRAM
 
 Com os três modelos carregados em GPU simultaneamente, o pico observado foi **~13 GB de VRAM**:

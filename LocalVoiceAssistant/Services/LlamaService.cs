@@ -1,3 +1,5 @@
+using System.IO;
+using System.Reflection;
 using System.Text;
 using LLama;
 using LLama.Common;
@@ -30,12 +32,53 @@ public class LlamaService : IDisposable
     /// <summary>Current VRAM usage estimate (if available).</summary>
     public long VramUsageBytes { get; private set; }
 
-    /// <summary>System prompt used to configure the assistant's personality.</summary>
-    private const string SystemPrompt =
+    /// <summary>
+    /// System prompt de fallback, usado se prompt.txt não for encontrado ou estiver vazio.
+    /// O prompt "oficial" mora em <c>prompt.txt</c> na raiz do projeto, lido dinamicamente
+    /// a cada chamada — assim o usuário pode editar enquanto o app roda.
+    /// </summary>
+    private const string DefaultSystemPrompt =
         "You are a friendly English conversation tutor. Always reply in English. " +
         "Keep answers short and natural — they will be spoken aloud. " +
         "Use conversational language. No markdown, no lists, no headings. " +
         "Reply ONLY with the assistant message. Wait for the real user to speak again.";
+
+    /// <summary>
+    /// Lê o system prompt do arquivo <c>prompt.txt</c>. Procura, em ordem:
+    /// 1) ao lado do executável (bin/Debug/...);
+    /// 2) subindo a árvore de diretórios até achar prompt.txt (raiz do projeto).
+    /// Se não achar nada (ou achar vazio), cai no <see cref="DefaultSystemPrompt"/>.
+    /// </summary>
+    private static string GetCurrentSystemPrompt()
+    {
+        try
+        {
+            var path = ResolvePromptFile();
+            if (path != null)
+            {
+                var text = File.ReadAllText(path).Trim();
+                if (!string.IsNullOrWhiteSpace(text))
+                    return text;
+            }
+        }
+        catch
+        {
+            // qualquer erro de IO → usa o default e segue o jogo
+        }
+        return DefaultSystemPrompt;
+    }
+
+    private static string? ResolvePromptFile()
+    {
+        var dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+        while (!string.IsNullOrEmpty(dir))
+        {
+            var candidate = Path.Combine(dir, "prompt.txt");
+            if (File.Exists(candidate)) return candidate;
+            dir = Path.GetDirectoryName(dir);
+        }
+        return null;
+    }
 
     /// <summary>
     /// Loads a GGUF language model from the specified path with GPU acceleration.
@@ -120,7 +163,8 @@ public class LlamaService : IDisposable
         {
             AddAssistant = true
         };
-        template.Add("system", SystemPrompt);
+        // Lê o prompt.txt a cada chamada — permite editar o prompt sem reiniciar o app.
+        template.Add("system", GetCurrentSystemPrompt());
         foreach (var (role, content) in _history)
             template.Add(role, content);
 
