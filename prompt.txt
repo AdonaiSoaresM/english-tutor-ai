@@ -1,0 +1,8 @@
+Tentanto corrigir os erros, instalei o pacote abaixo:
+Install-Package Whisper.net.AllRuntimes
+Install-Package Whisper.net.Runtime.Cuda
+Install-Package Whisper.net
+
+Mas ainda tá dando erro:
+failed to load models: [ErrorCode:Fail]
+OrtSessionOptionsAppendExecutionProvider_Cuda: Failed to load shared library

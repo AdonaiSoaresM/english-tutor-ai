@@ -1,0 +1,10 @@
+﻿<Application x:Class="LocalVoiceAssistant.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LocalVoiceAssistant"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <converters:BoolInvertConverter x:Key="BoolInvertConverter"
+            xmlns:converters="clr-namespace:LocalVoiceAssistant.Converters" />
+    </Application.Resources>
+</Application>

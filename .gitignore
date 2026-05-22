@@ -1,0 +1,81 @@
+# ============================================================
+# Modelos de IA (não subir — vários GB)
+# A pasta Models/ contém código C# (AppSettings.cs, ChatMessage.cs)
+# também, então ignoramos só os binários e subpastas pesadas.
+# ============================================================
+*.gguf
+*.onnx
+*.bin
+*.npy
+LocalVoiceAssistant/Models/voices/
+LocalVoiceAssistant/Models/old models/
+LocalVoiceAssistant/Models/voices.json
+
+# Pasta voices que o KokoroSharp baixa ao lado do executável
+**/voices/
+
+# ============================================================
+# .NET / Visual Studio
+# ============================================================
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.dbmdl
+*.jfm
+*.swp
+*.tmp
+*.tmp_proj
+*~
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.pidb
+*.booproj
+
+# Build / publish
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+publish/
+PublishProfiles/
+*.[Pp]ublish.xml
+*.azurePubxml
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/build/
+
+# Coverage / Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Rider / ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs locais do projeto
+*.log
